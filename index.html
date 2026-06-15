@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEGIS Marketing Portfolio — Abhinav</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap');
+
+  :root {
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --card: #1e1e1e;
+    --border: #2a2a2a;
+    --accent: #FF5C35;
+    --accent2: #FFD166;
+    --text: #f0f0f0;
+    --muted: #888;
+    --green: #3ECFB2;
+    --blue: #5B9CF6;
+    --purple: #B06CFB;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 16px;
+    color: var(--accent);
+    letter-spacing: -0.3px;
+  }
+  .nav-pills {
+    display: flex; gap: 4px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--muted);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px; font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--text); }
+  .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  /* HERO */
+  .hero {
+    padding: 64px 24px 48px;
+    max-width: 760px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,92,53,0.12);
+    border: 1px solid rgba(255,92,53,0.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px; font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-sub {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 500px; margin: 0 auto;
+  }
+
+  /* GRID */
+  .grid {
+    max-width: 1100px; margin: 0 auto;
+    padding: 8px 16px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #444; }
+  .card-header {
+    padding: 20px 20px 14px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px;
+  }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .card-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.8px;
+    text-transform: uppercase; color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px; font-weight: 700;
+    line-height: 1.2;
+  }
+  .card-tag {
+    font-size: 10px; font-weight: 600;
+    padding: 3px 8px; border-radius: 10px;
+    white-space: nowrap; flex-shrink: 0;
+  }
+
+  /* PREVIEW AREA */
+  .preview { padding: 0 16px 16px; }
+  .preview-frame {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+
+  /* IG STORIES MOCK */
+  .ig-story {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 180px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 16px;
+    position: relative;
+  }
+  .ig-story.housing { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); }
+  .ig-story.veteran { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+  .ig-story.chapters { background: linear-gradient(135deg, #1a0533 0%, #2d1b69 50%, #4a2c9a 100%); }
+  .ig-story.b2b { background: linear-gradient(135deg, #000428 0%, #004e92 100%); }
+  .ig-story.calendar { background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); }
+  .ig-story.influencer { background: linear-gradient(135deg, #c94b4b 0%, #4b134f 100%); }
+  .ig-story.german { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); }
+  .ig-story.pie { background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%); }
+  .ig-story.community { background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); }
+
+  .story-bar {
+    position: absolute; top: 8px; left: 12px; right: 12px;
+    display: flex; gap: 3px;
+  }
+  .story-seg {
+    height: 2px; flex: 1; background: rgba(255,255,255,0.3);
+    border-radius: 2px;
+  }
+  .story-seg.done { background: rgba(255,255,255,0.9); }
+
+  .ig-big-text {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(18px, 4vw, 26px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .ig-sub {
+    font-size: 11px; color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+  .ig-badge {
+    position: absolute;
+    bottom: 10px; right: 12px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10px; color: #fff; font-weight: 600;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    align-items: flex-start; justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 100%; max-width: 680px;
+    margin: auto;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-top {
+    padding: 20px 20px 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-close {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--border); border: none;
+    color: var(--text); cursor: pointer;
+    font-size: 18px; line-height: 32px; text-align: center;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: #444; }
+  .modal-body { padding: 20px; }
+
+  /* CAROUSEL SLIDES */
+  .carousel {
+    position: relative;
+    overflow: hidden;
+  }
+  .slides-track {
+    display: flex;
+    transition: transform 0.35s ease;
+  }
+  .slide {
+    min-width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .slide-inner {
+    min-height: 300px;
+    display: flex; flex-direction: column;
+    justify-content: center; padding: 28px;
+    position: relative;
+  }
+  .slide-num {
+    font-size: 64px; font-weight: 800;
+    opacity: 0.07; position: absolute;
+    top: 10px; right: 16px;
+    font-family: 'Syne', sans-serif;
+    color: #fff;
+  }
+  .slide-tag {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 10px; color: rgba(255,255,255,0.6);
+  }
+  .slide-headline {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(18px, 3.5vw, 26px);
+    font-weight: 800; line-height: 1.2;
+    color: #fff; margin-bottom: 10px;
+  }
+  .slide-body {
+    font-size: 13px; color: rgba(255,255,255,0.75);
+    line-height: 1.6; max-width: 480px;
+  }
+  .slide-cta {
+    display: inline-block;
+    margin-top: 14px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 7px 16px;
+    font-size: 12px; font-weight: 600; color: #fff;
+  }
+  .slide-stat {
+    font-family: 'Syne', sans-serif;
+    font-size: 52px; font-weight: 800;
+    color: #fff; line-height: 1;
+    margin-bottom: 6px;
+  }
+  .slide-stat span {
+    font-size: 20px; font-weight: 600;
+    vertical-align: super;
+  }
+
+  .carousel-nav {
+    display: flex; align-items: center; justify-content: center;
+    gap: 10px; margin-top: 12px;
+  }
+  .carousel-btn {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--border); border: none;
+    color: var(--text); cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .carousel-btn:hover { background: #444; }
+  .carousel-dots { display: flex; gap: 5px; }
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--border); transition: background 0.2s;
+  }
+  .dot.active { background: var(--accent); width: 18px; border-radius: 3px; }
+
+  /* META AD MOCK */
+  .meta-ad {
+    background: #fff; border-radius: 12px;
+    overflow: hidden; color: #000;
+  }
+  .meta-ad-header {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px;
+  }
+  .meta-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+  }
+  .meta-page-name { font-size: 13px; font-weight: 700; }
+  .meta-sponsored { font-size: 11px; color: #65676b; }
+  .meta-ad-caption { padding: 0 12px 10px; font-size: 13px; line-height: 1.5; color: #050505; }
+  .meta-ad-image {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; color: rgba(255,255,255,0.8);
+    text-align: center; padding: 16px;
+  }
+  .meta-ad-footer {
+    background: #f0f2f5; padding: 10px 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .meta-url { font-size: 11px; color: #65676b; text-transform: uppercase; }
+  .meta-cta-btn {
+    background: #1877f2; color: #fff;
+    border: none; border-radius: 6px;
+    padding: 7px 12px; font-size: 13px; font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* TIKTOK MOCK */
+  .tiktok-frame {
+    background: #000;
+    border-radius: 12px; overflow: hidden;
+    max-width: 260px; margin: 0 auto;
+    position: relative;
+  }
+  .tiktok-video {
+    height: 340px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; text-align: center; padding: 20px;
+    position: relative;
+  }
+  .tiktok-username {
+    position: absolute; bottom: 60px; left: 12px;
+    font-size: 13px; font-weight: 700; color: #fff;
+  }
+  .tiktok-caption {
+    position: absolute; bottom: 30px; left: 12px; right: 50px;
+    font-size: 11px; color: rgba(255,255,255,0.85); line-height: 1.4;
+  }
+  .tiktok-actions {
+    position: absolute; right: 8px; bottom: 30px;
+    display: flex; flex-direction: column; gap: 14px; align-items: center;
+  }
+  .tt-action { font-size: 22px; text-align: center; }
+  .tt-count { font-size: 10px; color: #fff; }
+
+  /* CONTENT CALENDAR */
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .cal-day-header {
+    text-align: center; font-size: 10px; font-weight: 600;
+    color: var(--muted); padding: 4px 0;
+    text-transform: uppercase;
+  }
+  .cal-cell {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px;
+    min-height: 68px;
+    font-size: 10px;
+  }
+  .cal-date { font-weight: 700; color: var(--muted); margin-bottom: 3px; font-size: 11px; }
+  .cal-event {
+    border-radius: 4px; padding: 2px 4px;
+    margin-bottom: 2px; line-height: 1.3;
+    font-size: 9px; font-weight: 600;
+  }
+  .cal-ig { background: rgba(255,92,53,0.2); color: #FF8A70; border-left: 2px solid var(--accent); }
+  .cal-tt { background: rgba(94,234,212,0.15); color: #3ECFB2; border-left: 2px solid var(--green); }
+  .cal-li { background: rgba(91,156,246,0.15); color: #8AB4F8; border-left: 2px solid var(--blue); }
+  .cal-empty { background: transparent; border: 1px dashed #2a2a2a; }
+
+  /* SPONSORSHIP CARD */
+  .sponsor-tier {
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-bottom: 10px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .sponsor-tier:hover { border-color: #555; }
+  .tier-glow {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .tier-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px; font-weight: 800;
+    margin-bottom: 4px;
+  }
+  .tier-price {
+    font-size: 28px; font-weight: 700;
+    margin-bottom: 10px; line-height: 1;
+  }
+  .tier-price small { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .tier-items { list-style: none; }
+  .tier-items li {
+    font-size: 12px; color: var(--muted);
+    padding: 3px 0;
+    display: flex; gap: 7px; align-items: flex-start;
+  }
+  .tier-items li::before { content: "✓"; font-weight: 700; }
+
+  /* PLAYBOOK */
+  .playbook-section {
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px; margin-bottom: 12px;
+    background: rgba(255,92,53,0.04);
+    border-radius: 0 8px 8px 0;
+  }
+  .playbook-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+  .playbook-items { font-size: 12px; color: var(--muted); line-height: 1.8; }
+
+  /* GENERAL */
+  .modal-section-label {
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; font-weight: 800;
+    line-height: 1.2; margin-bottom: 6px;
+  }
+  .modal-desc {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.6; margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+  .modal-pitch {
+    background: rgba(255,92,53,0.08);
+    border: 1px solid rgba(255,92,53,0.2);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: 12px; line-height: 1.7;
+    color: #f0f0f0; margin-top: 14px;
+  }
+  .modal-pitch strong { color: var(--accent); }
+
+  /* REEL SCRIPT */
+  .reel-script {
+    background: #000; border-radius: 12px;
+    padding: 16px; font-family: monospace;
+    font-size: 12px; line-height: 1.8;
+    border: 1px solid #333;
+  }
+  .reel-time { color: var(--accent); font-weight: 700; }
+  .reel-action { color: var(--green); }
+  .reel-text { color: #fff; }
+  .reel-note { color: var(--muted); }
+
+  /* TAG COLORS */
+  .tag-meta { background: rgba(24,119,242,0.15); color: #7BAAF7; }
+  .tag-ig { background: rgba(255,92,53,0.15); color: var(--accent); }
+  .tag-tt { background: rgba(62,207,178,0.15); color: var(--green); }
+  .tag-b2b { background: rgba(176,108,251,0.15); color: var(--purple); }
+  .tag-email { background: rgba(255,209,102,0.15); color: var(--accent2); }
+
+  .icon-bg-1 { background: rgba(255,92,53,0.12); }
+  .icon-bg-2 { background: rgba(62,207,178,0.12); }
+  .icon-bg-3 { background: rgba(91,156,246,0.12); }
+  .icon-bg-4 { background: rgba(176,108,251,0.12); }
+  .icon-bg-5 { background: rgba(255,209,102,0.12); }
+
+  /* PLATFORM BADGES */
+  .platform-row {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; margin-bottom: 8px;
+  }
+  .plat {
+    font-size: 10px; font-weight: 600;
+    padding: 3px 8px; border-radius: 10px;
+    border: 1px solid;
+  }
+  .plat-ig { border-color: rgba(255,92,53,0.4); color: var(--accent); background: rgba(255,92,53,0.08); }
+  .plat-tt { border-color: rgba(62,207,178,0.4); color: var(--green); background: rgba(62,207,178,0.08); }
+  .plat-li { border-color: rgba(91,156,246,0.4); color: var(--blue); background: rgba(91,156,246,0.08); }
+  .plat-meta { border-color: rgba(24,119,242,0.4); color: #7BAAF7; background: rgba(24,119,242,0.08); }
+
+  /* Footer */
+  .footer {
+    text-align: center; padding: 24px;
+    color: var(--muted); font-size: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+    .cal-grid { grid-template-columns: repeat(7, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">DEGIS × Abhinav</div>
+  <div class="nav-pills">
+    <button class="pill active" onclick="filterCards('all', this)">All</button>
+    <button class="pill" onclick="filterCards('ig', this)">Instagram</button>
+    <button class="pill" onclick="filterCards('tt', this)">TikTok</button>
+    <button class="pill" onclick="filterCards('meta', this)">Meta Ads</button>
+    <button class="pill" onclick="filterCards('b2b', this)">B2B</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">🎯 Interview Portfolio · Marketing Coordinator</div>
+  <h1>9 Campaigns.<br><span>Zero Fluff.</span></h1>
+  <p class="hero-sub">Concrete campaign demos for each strategic initiative — click any card to see the full execution.</p>
+</div>
+
+<div class="grid" id="cardGrid">
+
+  <!-- 1. VETERAN ACQUISITION -->
+  <div class="card" data-tags="meta ig tt" onclick="openModal('veteran')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">01 · Volunteer Growth</div>
+        <div class="card-title">Veteran Acquisition Campaign</div>
+        <div class="platform-row">
+          <span class="plat plat-meta">Meta Ads</span>
+          <span class="plat plat-ig">Instagram</span>
+          <span class="plat plat-tt">TikTok</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-1">🎖️</div>
+        <div class="card-tag tag-meta" style="margin-top:8px;">Paid + Organic</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="meta-ad">
+          <div class="meta-ad-header">
+            <div class="meta-avatar">D</div>
+            <div>
+              <div class="meta-page-name">DEGIS Network</div>
+              <div class="meta-sponsored">Sponsored · 🌐</div>
+            </div>
+          </div>
+          <div class="meta-ad-caption">
+            You've been in Germany 6+ months. You figured out the Anmeldung.<br>
+            Now <strong>pay it forward — and boost your CV</strong> with an official volunteer certificate 🎓
+          </div>
+          <div class="meta-ad-image" style="background: linear-gradient(135deg,#1a1a2e,#2c5364);">
+            <div>
+              <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#fff;margin-bottom:6px;">"Best CV move<br>I made in Germany."</div>
+              <div style="font-size:11px;color:rgba(255,255,255,0.6);">— Aarushi, DEGIS Berlin · now National President</div>
+            </div>
+          </div>
+          <div class="meta-ad-footer">
+            <div>
+              <div class="meta-url">degis.info</div>
+              <div style="font-size:12px;font-weight:700;">Become a Veteran Buddy</div>
+            </div>
+            <button class="meta-cta-btn">Volunteer Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. HOUSING NEWSLETTER -->
+  <div class="card" data-tags="ig email" onclick="openModal('housing')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">02 · Newsletter</div>
+        <div class="card-title">Housing Crisis Newsletter Issue</div>
+        <div class="platform-row">
+          <span class="plat plat-ig">Instagram</span>
+          <span class="plat plat-meta">Lead Magnet</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-2">🏠</div>
+        <div class="card-tag tag-ig" style="margin-top:8px;">Lead Gen</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story housing">
+          <div class="story-bar">
+            <div class="story-seg done"></div>
+            <div class="story-seg done"></div>
+            <div class="story-seg"></div>
+            <div class="story-seg"></div>
+          </div>
+          <div class="ig-big-text">🚨 Red Flag:<br>3 months rent<br>before viewing</div>
+          <div class="ig-sub">Save this post. Share with every Newbie you know.</div>
+          <div class="ig-badge">Slide 2/7</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SOCIAL MEDIA CAMPAIGN -->
+  <div class="card" data-tags="ig tt" onclick="openModal('campaign')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">03 · Social Campaign</div>
+        <div class="card-title">"Red Flags" Instagram Carousel</div>
+        <div class="platform-row">
+          <span class="plat plat-ig">Instagram</span>
+          <span class="plat plat-tt">TikTok Reel</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-3">📲</div>
+        <div class="card-tag tag-ig" style="margin-top:8px;">Viral Organic</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story housing">
+          <div class="story-bar">
+            <div class="story-seg done"></div>
+            <div class="story-seg"></div>
+            <div class="story-seg"></div>
+            <div class="story-seg"></div>
+            <div class="story-seg"></div>
+          </div>
+          <div style="font-size:36px;margin-bottom:8px;">🏚️</div>
+          <div class="ig-big-text" style="font-size:16px;">Housing Scams in Germany:<br>What No One Warns You About</div>
+          <div class="ig-sub">A must-save guide by @degisnetwork</div>
+          <div class="ig-badge">Carousel · 7 slides</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CITY CHAPTER PLAYBOOK -->
+  <div class="card" data-tags="b2b ig" onclick="openModal('playbook')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">04 · Operations</div>
+        <div class="card-title">City Chapter Marketing Playbook</div>
+        <div class="platform-row">
+          <span class="plat plat-ig">Templates</span>
+          <span class="plat plat-li">Notion/Drive</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-4">📋</div>
+        <div class="card-tag tag-b2b" style="margin-top:8px;">Enablement</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story chapters">
+          <div class="story-bar">
+            <div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg done"></div><div class="story-seg"></div>
+          </div>
+          <div class="ig-big-text" style="font-size:15px;">First 30 Days as<br>Chapter Marketing VP</div>
+          <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;">
+            <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:6px;font-size:9px;color:rgba(255,255,255,0.8);">📅 Content Calendar Template</div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:6px;font-size:9px;color:rgba(255,255,255,0.8);">🎨 Canva Brand Kit</div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:6px;font-size:9px;color:rgba(255,255,255,0.8);">📊 3 KPIs to Track</div>
+            <div style="background:rgba(255,255,255,0.1);border-radius:6px;padding:6px;font-size:9px;color:rgba(255,255,255,0.8);">📣 Event Promo Flow</div>
+          </div>
+          <div class="ig-badge">45 Chapter Kit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. B2B SPONSORSHIP -->
+  <div class="card" data-tags="b2b" onclick="openModal('b2b')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">05 · Partnerships</div>
+        <div class="card-title">B2B Sponsorship One-Pager</div>
+        <div class="platform-row">
+          <span class="plat plat-li">LinkedIn Outreach</span>
+          <span class="plat plat-meta">Email</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-5">🤝</div>
+        <div class="card-tag tag-b2b" style="margin-top:8px;">B2B Strategy</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story b2b">
+          <div style="text-align:left;width:100%;">
+            <div style="font-size:10px;font-weight:700;letter-spacing:1px;color:rgba(255,255,255,0.5);margin-bottom:8px;text-transform:uppercase;">Partnership Tiers</div>
+            <div style="display:flex;gap:8px;">
+              <div style="flex:1;background:rgba(205,127,50,0.15);border:1px solid rgba(205,127,50,0.4);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:9px;font-weight:700;color:#CD7F32;margin-bottom:3px;">BRONZE</div>
+                <div style="font-size:18px;font-weight:800;color:#fff;">€500</div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.5);margin-top:3px;">2 posts · logo</div>
+              </div>
+              <div style="flex:1;background:rgba(192,192,192,0.15);border:1px solid rgba(192,192,192,0.4);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:9px;font-weight:700;color:#C0C0C0;margin-bottom:3px;">SILVER</div>
+                <div style="font-size:18px;font-weight:800;color:#fff;">€1.5k</div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.5);margin-top:3px;">Webinar + 5 posts</div>
+              </div>
+              <div style="flex:1;background:rgba(255,215,0,0.12);border:1px solid rgba(255,215,0,0.4);border-radius:8px;padding:10px;text-align:center;">
+                <div style="font-size:9px;font-weight:700;color:#FFD700;margin-bottom:3px;">GOLD</div>
+                <div style="font-size:18px;font-weight:800;color:#fff;">€3k</div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.5);margin-top:3px;">Full co-brand</div>
+              </div>
+            </div>
+          </div>
+          <div class="ig-badge">41K audience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. CONTENT CALENDAR -->
+  <div class="card" data-tags="ig tt" onclick="openModal('calendar')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">06 · Planning</div>
+        <div class="card-title">September Arrival Content Calendar</div>
+        <div class="platform-row">
+          <span class="plat plat-ig">Instagram</span>
+          <span class="plat plat-tt">TikTok</span>
+          <span class="plat plat-li">LinkedIn</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-1">📆</div>
+        <div class="card-tag tag-ig" style="margin-top:8px;">Multi-Channel</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame" style="padding:12px;background:#161616;">
+        <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">September 2025 · Week 1</div>
+        <div class="cal-grid">
+          <div class="cal-day-header">M</div><div class="cal-day-header">T</div><div class="cal-day-header">W</div><div class="cal-day-header">T</div><div class="cal-day-header">F</div><div class="cal-day-header">S</div><div class="cal-day-header">S</div>
+          <div class="cal-cell cal-empty"></div>
+          <div class="cal-cell">
+            <div class="cal-date">2</div>
+            <div class="cal-event cal-ig">IG · Welcome Reel</div>
+          </div>
+          <div class="cal-cell">
+            <div class="cal-date">3</div>
+            <div class="cal-event cal-tt">TT · Anmeldung hack</div>
+          </div>
+          <div class="cal-cell">
+            <div class="cal-date">4</div>
+          </div>
+          <div class="cal-cell">
+            <div class="cal-date">5</div>
+            <div class="cal-event cal-li">LI · Policy data</div>
+          </div>
+          <div class="cal-cell">
+            <div class="cal-date">6</div>
+            <div class="cal-event cal-ig">IG · Story poll</div>
+          </div>
+          <div class="cal-cell">
+            <div class="cal-date">7</div>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px;font-size:9px;">
+          <span style="color:#FF8A70;">■ Instagram</span>
+          <span style="color:var(--green);">■ TikTok</span>
+          <span style="color:#8AB4F8;">■ LinkedIn</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. INFLUENCER STRATEGY -->
+  <div class="card" data-tags="ig tt" onclick="openModal('influencer')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">07 · Creator Marketing</div>
+        <div class="card-title">Micro-Influencer & Reel Strategy</div>
+        <div class="platform-row">
+          <span class="plat plat-ig">Instagram</span>
+          <span class="plat plat-tt">TikTok</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-2">🎬</div>
+        <div class="card-tag tag-ig" style="margin-top:8px;">Creator-Led</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story influencer">
+          <div class="story-bar"><div class="story-seg done"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div style="display:flex;gap:-8px;margin-bottom:10px;">
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--accent);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:16px;">🇮🇳</div>
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--green);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:16px;margin-left:-10px;">🇧🇷</div>
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--blue);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:16px;margin-left:-10px;">🇨🇳</div>
+            <div style="width:40px;height:40px;border-radius:50%;background:var(--purple);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:16px;margin-left:-10px;">🇹🇷</div>
+          </div>
+          <div class="ig-big-text" style="font-size:16px;">City Takeover Series:<br>Student Voices</div>
+          <div class="ig-sub">Berlin · Munich · Hamburg · Frankfurt · Cologne</div>
+          <div class="ig-badge">5 cities · 10 creators</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. GERMAN LANGUAGE / SPRACHCAFE -->
+  <div class="card" data-tags="tt ig" onclick="openModal('german')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">08 · Content Series</div>
+        <div class="card-title">German Phrase TikTok Series</div>
+        <div class="platform-row">
+          <span class="plat plat-tt">TikTok</span>
+          <span class="plat plat-ig">Reels</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-3">🇩🇪</div>
+        <div class="card-tag tag-tt" style="margin-top:8px;">Organic Viral</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story german">
+          <div class="story-bar"><div class="story-seg done"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div style="font-size:32px;margin-bottom:6px;">🗣️</div>
+          <div class="ig-big-text" style="font-size:15px;">"Ich würde gerne<br>meinen Termin<br>verschieben."</div>
+          <div class="ig-sub" style="margin-top:6px;">How to reschedule your Bürgeramt appointment<br>(& not panic doing it)</div>
+          <div class="ig-badge">Phrase #12 of 52</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. PIE NEWS / POLICY DATA -->
+  <div class="card" data-tags="b2b ig" onclick="openModal('pie')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">09 · Policy → Content</div>
+        <div class="card-title">PIE Data → LinkedIn Carousel</div>
+        <div class="platform-row">
+          <span class="plat plat-li">LinkedIn</span>
+          <span class="plat plat-ig">Instagram</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-4">📊</div>
+        <div class="card-tag tag-b2b" style="margin-top:8px;">B2B + B2C</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story pie">
+          <div class="story-bar"><div class="story-seg done"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div class="slide-stat">3<span>×</span></div>
+          <div class="ig-big-text" style="font-size:16px;">more likely to get hired<br>in Germany.</div>
+          <div class="ig-sub" style="margin-top:6px;">International graduates who studied here vs. those who came to look for work. — Stifterverband × DEGIS, 2025</div>
+          <div class="ig-badge">Slide 1/8 · LinkedIn Carousel</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BONUS: DEGIS COMMUNITIES -->
+  <div class="card" data-tags="ig tt" onclick="openModal('community')">
+    <div class="card-header">
+      <div>
+        <div class="card-label">Bonus · Community</div>
+        <div class="card-title">DEGIS Runs Berlin · UGC Campaign</div>
+        <div class="platform-row">
+          <span class="plat plat-ig">Instagram</span>
+          <span class="plat plat-tt">TikTok</span>
+        </div>
+      </div>
+      <div>
+        <div class="card-icon icon-bg-5">🏃</div>
+        <div class="card-tag tag-ig" style="margin-top:8px;">Community-Led</div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="preview-frame">
+        <div class="ig-story community">
+          <div class="story-bar"><div class="story-seg done"></div><div class="story-seg"></div><div class="story-seg"></div></div>
+          <div style="font-size:36px;margin-bottom:8px;">🏃‍♀️🏃‍♂️</div>
+          <div class="ig-big-text">DEGIS Runs<br>Berlin</div>
+          <div class="ig-sub">30 nationalities · 5km · every last Sunday<br>No competition. Just community.</div>
+          <div class="ig-badge">Pilot · Berlin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- MODAL: VETERAN -->
+<div class="modal-overlay" id="modal-veteran">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">01 · Veteran Acquisition</div>
+      <button class="modal-close" onclick="closeModal('veteran')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">Veteran Acquisition: Meta Ad Campaign</div>
+      <div class="modal-desc">Target: Students who've been in Germany 6+ months. Platform: Meta (Instagram Feed + Stories). Budget: €5–10/day. Audience: Location = Berlin/Munich/Hamburg, Age 22–30, interests = "studying abroad", "international student", "Germany".</div>
+      <div class="meta-ad">
+        <div class="meta-ad-header">
+          <div class="meta-avatar">D</div>
+          <div>
+            <div class="meta-page-name">DEGIS Network</div>
+            <div class="meta-sponsored">Sponsored · 🌐</div>
+          </div>
+        </div>
+        <div class="meta-ad-caption">
+          You've been in Germany 6+ months. You figured out the Anmeldung. You survived the housing hunt.<br><br>
+          Now help the next Newbie do the same — and earn an <strong>official DEGIS volunteer certificate</strong> to boost your German CV 🎓
+        </div>
+        <div class="meta-ad-image" style="background: linear-gradient(135deg,#0f2027,#2c5364);">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;">"Best CV move I made in Germany."</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:12px;">— Aarushi, DEGIS Berlin Volunteer → National President</div>
+            <div style="display:flex;gap:12px;justify-content:center;">
+              <div style="text-align:center;">
+                <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;">880</div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.5);text-transform:uppercase;">active volunteers</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#3ECFB2;">12hrs</div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.5);text-transform:uppercase;">certificate</div>
+              </div>
+              <div style="text-align:center;">
+                <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#FF5C35;">51</div>
+                <div style="font-size:9px;color:rgba(255,255,255,0.5);text-transform:uppercase;">German cities</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="meta-ad-footer">
+          <div>
+            <div class="meta-url">degis.info · Join the team</div>
+            <div style="font-size:12px;font-weight:700;">Become a Veteran Buddy – Free</div>
+          </div>
+          <button class="meta-cta-btn">Sign Up</button>
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "The 70/30 Newbie-to-Veteran ratio is a marketing problem, not just an ops problem. Veterans don't self-identify as potential volunteers because nobody's speaking to them directly. I'd run targeted Meta Ads using Aarushi's real trajectory as the creative — because her story from overwhelmed Newbie to National President is the most powerful ad we have. Audience targeting: women and men 22-28, Germany, interests in studying abroad + job seeking. Split test testimonial creative vs. stats creative."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: HOUSING NEWSLETTER -->
+<div class="modal-overlay" id="modal-housing">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">02 · Newsletter + Lead Magnet</div>
+      <button class="modal-close" onclick="closeModal('housing')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">DEGIS Housing Dispatch — Issue 01</div>
+      <div class="modal-desc">Format: Biweekly email newsletter + gated PDF lead magnet. Goal: Grow subscriber base. Landing page gate: Students submit email to download "The DEGIS Anti-Scam Housing Guide." Designed in Canva, promoted via Instagram Stories and TikTok.</div>
+      <div style="background:#fff;border-radius:12px;overflow:hidden;color:#000;padding:20px;">
+        <div style="border-bottom:3px solid #FF5C35;padding-bottom:12px;margin-bottom:16px;">
+          <div style="font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:4px;">Issue 01 · September 2025</div>
+          <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:#0d0d0d;">🏠 DEGIS Housing Dispatch</div>
+          <div style="font-size:12px;color:#555;margin-top:3px;">The no-BS housing guide for international students in Germany</div>
+        </div>
+        <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #eee;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#FF5C35;margin-bottom:6px;">🚨 This Week's Scam Watch</div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:4px;">The "Pay 3 Months Before Viewing" trick is spreading in Berlin & Munich.</div>
+          <div style="font-size:12px;color:#555;line-height:1.6;">Scammers are posting near-perfect WG listings on WG-Gesucht with attractive prices, then asking for a deposit before any in-person viewing. German law: <strong>no landlord can legally demand more than 3 months Kaltmiete as Kaution, and never before a contract is signed.</strong></div>
+        </div>
+        <div style="margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #eee;">
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#5B9CF6;margin-bottom:6px;">📍 City Spotlight: Berlin</div>
+          <div style="font-size:12px;color:#555;line-height:1.6;">Average WG room in Mitte: €750–950. Best hunting ground for October semester: check listings released Tuesday and Thursday mornings. Landlords tend to post mid-week when new listings go live.</div>
+        </div>
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#3ECFB2;margin-bottom:6px;">💬 Veteran Voice</div>
+          <div style="font-size:12px;color:#555;font-style:italic;line-height:1.6;">"I slept on a friend's couch for 3 weeks because I didn't know you could request viewings through ImmobilienScout in advance. I'm sharing what I wish I'd known." — Arushis, DEGIS Berlin</div>
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "Accommodation is the #1 panic trigger for Newbies — Stephie literally wrote about it in Der Spiegel. Rather than a generic newsletter, I'd create a dedicated Housing Dispatch sub-series that doubles as a lead magnet: the full PDF version is gated behind an email sign-up. That solves two problems at once — we give students genuinely useful content, and we grow our subscriber list from people who are highly engaged."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CAMPAIGN -->
+<div class="modal-overlay" id="modal-campaign">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">03 · Social Campaign</div>
+      <button class="modal-close" onclick="closeModal('campaign')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">"Red Flags" — 7-Slide Instagram Carousel + TikTok Reel</div>
+      <div class="modal-desc">Format: Swipeable carousel optimised for saves. Each slide = one housing red flag with a clear rule. This format drives saves (IG's highest-value signal) and is highly shareable peer-to-peer.</div>
+      <div class="carousel" id="carousel-campaign">
+        <div class="slides-track" id="track-campaign">
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#1a1a2e,#16213e);">
+              <div class="slide-num">1</div>
+              <div class="slide-tag">DEGIS Housing Guide · Instagram Carousel</div>
+              <div class="slide-headline">Housing Scams in Germany:<br>What No One Warns You About 🏚️</div>
+              <div class="slide-body">Seven red flags every international student must know before signing anything. Save this. Your future self will thank you.</div>
+              <span class="slide-cta">Swipe to learn →</span>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#7F1D1D,#1a1a1a);">
+              <div class="slide-num">2</div>
+              <div class="slide-tag">Red Flag #1</div>
+              <div class="slide-headline">🚩 "Pay first, view later."</div>
+              <div class="slide-body">No legitimate landlord in Germany asks for money before you've seen the flat in person. If a listing asks for a deposit before any viewing — it's a scam. Report it immediately on WG-Gesucht or ImmobilienScout.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#1E3A1E,#0f1a0f);">
+              <div class="slide-num">3</div>
+              <div class="slide-tag">Red Flag #2</div>
+              <div class="slide-headline">🚩 "The landlord is abroad."</div>
+              <div class="slide-body">Classic scam setup. They claim to be travelling and will "send the keys by mail after payment." German law requires in-person Übergabe (handover). If they can't meet you in person — walk away.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#1E1B4B,#0f0c29);">
+              <div class="slide-num">4</div>
+              <div class="slide-tag">Red Flag #3</div>
+              <div class="slide-headline">🚩 Deposit over 3 months Kaltmiete.</div>
+              <div class="slide-body">German law (§551 BGB) caps the security deposit at 3 months' cold rent. Anyone asking for more is either uninformed or dishonest. Know your rights before you sign anything.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#0f2027,#203a43);">
+              <div class="slide-num">5</div>
+              <div class="slide-tag">What to do instead ✓</div>
+              <div class="slide-headline">Always view in person.<br>Always get a contract.</div>
+              <div class="slide-body">Before any money changes hands: inspect the flat, sign a written Mietvertrag, and do the Wohnungsübergabeprotokoll (handover record). No contract = no protection.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#FF5C35,#c94b4b);">
+              <div class="slide-num">6</div>
+              <div class="slide-tag">DEGIS can help 💪</div>
+              <div class="slide-headline">You don't have to figure this out alone.</div>
+              <div class="slide-body">DEGIS Veterans have been there. The Buddy Program matches you with someone who survived the housing hunt and knows the tricks. And it's completely free.</div>
+              <span class="slide-cta">Join the Buddy Program →</span>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#0d0d0d,#1a1a1a);">
+              <div class="slide-num">7</div>
+              <div class="slide-tag">Save + Share</div>
+              <div class="slide-headline">Share this with every Newbie you know. 🙏</div>
+              <div class="slide-body">Tag a friend moving to Germany. Follow @degisnetwork for more survival guides, community events, and the people who make Germany feel like home.</div>
+              <span class="slide-cta">@degisnetwork</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" onclick="moveCarousel('campaign', -1)">←</button>
+        <div class="carousel-dots" id="dots-campaign">
+          <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <button class="carousel-btn" onclick="moveCarousel('campaign', 1)">→</button>
+      </div>
+      <div style="margin-top:16px;">
+        <div class="modal-section-label" style="margin-bottom:8px;">TikTok / Reel Script — "3 Housing Scams in 60 Seconds"</div>
+        <div class="reel-script">
+<span class="reel-time">[0:00–0:03]</span> <span class="reel-action">[Hook – direct to camera]</span>
+<span class="reel-text">"If you're moving to Germany, do NOT send money before seeing the flat."</span>
+
+<span class="reel-time">[0:04–0:08]</span> <span class="reel-action">[Text overlay: 🚩 SCAM #1]</span>
+<span class="reel-text">"Pay first, view later — classic German housing scam."</span>
+
+<span class="reel-time">[0:09–0:20]</span> <span class="reel-action">[Cut to phone screen — showing fake listing]</span>
+<span class="reel-text">"They look real. Good photos. Fair price. But the landlord is 'abroad' and needs the deposit before keys."</span>
+
+<span class="reel-time">[0:21–0:35]</span> <span class="reel-action">[Cut back to face]</span>
+<span class="reel-text">"Here's what the law actually says: German law caps deposits at 3 months rent, and nothing can be paid before you sign a contract."</span>
+
+<span class="reel-time">[0:36–0:50]</span> <span class="reel-action">[Text overlay + voiceover]</span>
+<span class="reel-text">"DEGIS has a free guide and a Buddy who's been through all of this. Link in bio."</span>
+
+<span class="reel-time">[0:51–0:60]</span> <span class="reel-action">[CTA screen]</span>
+<span class="reel-text">"Follow @degisnetwork. We've got your back. 🇩🇪"</span>
+<span class="reel-note"># Caption: POV: You almost got scammed finding a flat in Germany 🏚️ | #Germany #InternationalStudent #StudyInGermany #BerlinLife #DegisNetwork</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PLAYBOOK -->
+<div class="modal-overlay" id="modal-playbook">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">04 · Chapter Enablement</div>
+      <button class="modal-close" onclick="closeModal('playbook')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">First 30 Days: City Chapter Marketing VP Cheat Sheet</div>
+      <div class="modal-desc">A one-page plug-and-play guide for new chapter Marketing VPs. Lives in a shared Google Drive / Notion hub. Removes the "where do I even start" barrier for the 45 city chapters.</div>
+      <div class="playbook-section">
+        <div class="playbook-title">📅 Week 1 — Set Up (Days 1–7)</div>
+        <div class="playbook-items">
+          ✓ Access the DEGIS Canva Brand Kit (link in Drive)<br>
+          ✓ Set up your city's Instagram account with the official bio template<br>
+          ✓ Introduce yourself with the "New Marketing VP" Reel template<br>
+          ✓ Post your first event announcement using the 7-day countdown template
+        </div>
+      </div>
+      <div class="playbook-section" style="border-left-color:var(--green);">
+        <div class="playbook-title">📊 The 3 KPIs You Track (Every Month)</div>
+        <div class="playbook-items">
+          ① Instagram Reach (target: +15% month-on-month)<br>
+          ② Event sign-up clicks from social (tracked via UTM link)<br>
+          ③ New follower growth (target: +50 per month)
+        </div>
+      </div>
+      <div class="playbook-section" style="border-left-color:var(--blue);">
+        <div class="playbook-title">🗓️ The Weekly Posting Rhythm</div>
+        <div class="playbook-items">
+          Monday: Event announcement (7-day promo)<br>
+          Wednesday: Tip or story from a local student<br>
+          Friday: Event reminder (48-hour promo)<br>
+          Post-event Sunday: Photo dump Reel with attendee tag
+        </div>
+      </div>
+      <div class="playbook-section" style="border-left-color:var(--purple);">
+        <div class="playbook-title">🎨 The Canva Template Library (What's in the Kit)</div>
+        <div class="playbook-items">
+          — Event announcement post (portrait + square)<br>
+          — Event story countdown sticker frame<br>
+          — "Student Spotlight" interview template<br>
+          — Post-event photo frame with city tag<br>
+          — Volunteer recruitment post template
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "Right now, every chapter Marketing VP invents their own approach. A Berlin volunteer spends time the Munich volunteer already wasted. I'd build a dead-simple Chapter Hub — one shared Drive or Notion — with this cheat sheet, the Canva kit, and a monthly content calendar. The goal is that someone who just joined as Marketing VP in Schmalkalden can post their first professional-looking content on Day 1, without waiting for the national team."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: B2B -->
+<div class="modal-overlay" id="modal-b2b">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">05 · B2B Sponsorship</div>
+      <button class="modal-close" onclick="closeModal('b2b')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">Sponsorship One-Pager: Partner with DEGIS</div>
+      <div class="modal-desc">Target: German companies and startups seeking brand visibility with international STEM talent (e.g. Expatrio, Fintiba, student health insurers, co-working spaces). Delivered as a one-page PDF + LinkedIn DM outreach.</div>
+      <div style="background:#fff;border-radius:12px;padding:20px;color:#000;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+          <div>
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#0d0d0d;">Partner with DEGIS</div>
+            <div style="font-size:12px;color:#666;margin-top:2px;">Reach 41,000+ international students & talent across Germany</div>
+          </div>
+          <div style="background:#FF5C35;color:#fff;border-radius:8px;padding:6px 10px;font-size:11px;font-weight:700;">2025/26</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px;">
+          <div style="background:#f5f5f5;border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#FF5C35;">41K+</div>
+            <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#888;">community members</div>
+          </div>
+          <div style="background:#f5f5f5;border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#3ECFB2;">880</div>
+            <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#888;">active volunteers</div>
+          </div>
+          <div style="background:#f5f5f5;border-radius:8px;padding:10px;text-align:center;">
+            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#5B9CF6;">51</div>
+            <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;color:#888;">German cities</div>
+          </div>
+        </div>
+        <div class="sponsor-tier" style="border-color:#CD7F32;">
+          <div class="tier-glow" style="background:linear-gradient(90deg,#CD7F32,transparent);"></div>
+          <div class="tier-name" style="color:#CD7F32;">Bronze</div>
+          <div class="tier-price">€500 <small>/ semester</small></div>
+          <ul class="tier-items">
+            <li style="color:#555;">2 co-branded social posts (IG + LinkedIn)</li>
+            <li style="color:#555;">Logo in DEGIS newsletter (2× issues)</li>
+          </ul>
+        </div>
+        <div class="sponsor-tier" style="border-color:#C0C0C0;">
+          <div class="tier-glow" style="background:linear-gradient(90deg,#C0C0C0,transparent);"></div>
+          <div class="tier-name" style="color:#777;">Silver</div>
+          <div class="tier-price">€1,500 <small>/ semester</small></div>
+          <ul class="tier-items">
+            <li style="color:#555;">1 co-hosted webinar (avg. 100–150 attendees)</li>
+            <li style="color:#555;">5 co-branded posts across all channels</li>
+            <li style="color:#555;">Promoted in 3 newsletter issues</li>
+          </ul>
+        </div>
+        <div class="sponsor-tier" style="border-color:#FFD700;background:rgba(255,215,0,0.03);">
+          <div class="tier-glow" style="background:linear-gradient(90deg,#FFD700,transparent);"></div>
+          <div class="tier-name" style="color:#B8860B;">Gold</div>
+          <div class="tier-price">€3,000 <small>/ semester</small></div>
+          <ul class="tier-items">
+            <li style="color:#555;">Full co-brand: exclusive content series</li>
+            <li style="color:#555;">Named sponsorship of 1 City Chapter event</li>
+            <li style="color:#555;">Student recruitment access + CV database feature</li>
+            <li style="color:#555;">Quarterly impact report with reach analytics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "The B2B side of this role is about translating DEGIS's community into ROI for partners. DEGIS's audience — 41,000 students in STEM programs — is exactly who companies like Expatrio, Fintiba, and German tech companies are trying to reach. I'd build a tiered sponsorship deck that speaks their language: not community impact, but talent pipeline, brand visibility, and recruitment funnel access."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CALENDAR -->
+<div class="modal-overlay" id="modal-calendar">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">06 · Content Calendar</div>
+      <button class="modal-close" onclick="closeModal('calendar')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">September Arrival Calendar — Multi-Channel</div>
+      <div class="modal-desc">Mapped to the student arrival journey: Week 1 = chaos and arrival, Week 2 = bureaucracy, Week 3 = social connection, Week 4 = get involved. Each post has a platform, format, and a single CTA.</div>
+      <div style="background:#161616;border-radius:12px;padding:14px;overflow-x:auto;">
+        <div style="min-width:500px;">
+          <div style="display:grid;grid-template-columns:80px repeat(5,1fr);gap:4px;margin-bottom:4px;">
+            <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;">Week</div>
+            <div style="font-size:9px;color:var(--muted);font-weight:700;text-transform:uppercase;">Theme</div>
+            <div style="font-size:9px;color:var(--accent);font-weight:700;text-transform:uppercase;">Instagram</div>
+            <div style="font-size:9px;color:var(--green);font-weight:700;text-transform:uppercase;">TikTok</div>
+            <div style="font-size:9px;color:var(--blue);font-weight:700;text-transform:uppercase;">LinkedIn</div>
+          </div>
+          <div style="display:grid;grid-template-columns:80px repeat(4,1fr);gap:4px;margin-bottom:6px;">
+            <div style="font-size:10px;font-weight:700;color:var(--text);padding:6px 0;">Week 1<br><span style="font-size:9px;color:var(--muted);">Sep 1–7</span></div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);padding:6px 0;">Chaos &amp; Arrival</div>
+            <div class="cal-event cal-ig" style="font-size:10px;padding:6px;border-radius:6px;">"Made it to Germany" Reel<br><span style="opacity:0.6;">→ Buddy signup CTA</span></div>
+            <div class="cal-event cal-tt" style="font-size:10px;padding:6px;border-radius:6px;">Anmeldung hack (60s)<br><span style="opacity:0.6;">→ Save + share</span></div>
+            <div class="cal-event cal-li" style="font-size:10px;padding:6px;border-radius:6px;">PIE data: 3× stat<br><span style="opacity:0.6;">→ Tag uni offices</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:80px repeat(4,1fr);gap:4px;margin-bottom:6px;">
+            <div style="font-size:10px;font-weight:700;color:var(--text);padding:6px 0;">Week 2<br><span style="font-size:9px;color:var(--muted);">Sep 8–14</span></div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);padding:6px 0;">Bureaucracy</div>
+            <div class="cal-event cal-ig" style="font-size:10px;padding:6px;border-radius:6px;">Housing Red Flags carousel<br><span style="opacity:0.6;">→ Save CTA</span></div>
+            <div class="cal-event cal-tt" style="font-size:10px;padding:6px;border-radius:6px;">German phrase: Termin<br><span style="opacity:0.6;">→ Weekly series</span></div>
+            <div style="background:transparent;"></div>
+          </div>
+          <div style="display:grid;grid-template-columns:80px repeat(4,1fr);gap:4px;margin-bottom:6px;">
+            <div style="font-size:10px;font-weight:700;color:var(--text);padding:6px 0;">Week 3<br><span style="font-size:9px;color:var(--muted);">Sep 15–21</span></div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);padding:6px 0;">Find Your People</div>
+            <div class="cal-event cal-ig" style="font-size:10px;padding:6px;border-radius:6px;">City Chapter event promo<br><span style="opacity:0.6;">→ Event signup</span></div>
+            <div class="cal-event cal-tt" style="font-size:10px;padding:6px;border-radius:6px;">"Day in my life @ DEGIS"<br><span style="opacity:0.6;">→ Creator takeover</span></div>
+            <div class="cal-event cal-li" style="font-size:10px;padding:6px;border-radius:6px;">Volunteer spotlight<br><span style="opacity:0.6;">→ B2B partner tag</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:80px repeat(4,1fr);gap:4px;">
+            <div style="font-size:10px;font-weight:700;color:var(--text);padding:6px 0;">Week 4<br><span style="font-size:9px;color:var(--muted);">Sep 22–30</span></div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.5);padding:6px 0;">Get Involved</div>
+            <div class="cal-event cal-ig" style="font-size:10px;padding:6px;border-radius:6px;">Veteran testimonial Reel<br><span style="opacity:0.6;">→ Volunteer signup</span></div>
+            <div class="cal-event cal-tt" style="font-size:10px;padding:6px;border-radius:6px;">Aarushi Blueprint story<br><span style="opacity:0.6;">→ Inspire + recruit</span></div>
+            <div style="background:transparent;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "September is the highest-stakes month for DEGIS — thousands of Newbies arriving simultaneously. Rather than posting reactively, I'd map the content calendar to the student's emotional journey: Week 1 is about relief and orientation. Week 2 is practical survival. Week 3 is social connection. Week 4 is community and giving back. Each week has a different dominant CTA, so we're not just broadcasting the same 'join us' message every day."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: INFLUENCER -->
+<div class="modal-overlay" id="modal-influencer">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">07 · Creator Strategy</div>
+      <button class="modal-close" onclick="closeModal('influencer')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">City Takeover Series: Micro-Influencer Strategy</div>
+      <div class="modal-desc">Identify 1–2 student content creators per city (2K–15K followers) for a rotating "takeover" series. Each creator documents one week of student life, authentic and unscripted. Cost: zero budget — exchange is DEGIS visibility, event access, and co-branding.</div>
+      <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Creator Brief Template</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:var(--border);border-radius:8px;padding:10px;">
+            <div style="font-size:10px;font-weight:700;color:var(--accent);margin-bottom:4px;">DELIVERABLES</div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.8;">
+              • 3 Instagram Stories / day × 7 days<br>
+              • 1 Reel (60–90s) at week's end<br>
+              • 1 "before Germany vs now" post<br>
+              • 1 TikTok duet with @degisnetwork
+            </div>
+          </div>
+          <div style="background:var(--border);border-radius:8px;padding:10px;">
+            <div style="font-size:10px;font-weight:700;color:var(--green);margin-bottom:4px;">CREATOR GETS</div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.8;">
+              • Feature on @degisnetwork (41K)<br>
+              • Free event access for the month<br>
+              • LinkedIn recommendation<br>
+              • "DEGIS Creator Partner" badge
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Reel Hook Templates (Ready-to-Film)</div>
+        <div style="font-size:12px;color:var(--text);line-height:2;">
+          <div style="border-bottom:1px solid var(--border);padding:6px 0;">🎬 <strong>"POV: First week in Germany and I know nothing"</strong> → discovery content</div>
+          <div style="border-bottom:1px solid var(--border);padding:6px 0;">🎬 <strong>"Things I wish I knew before moving to Berlin 🇩🇪"</strong> → evergreen saves</div>
+          <div style="border-bottom:1px solid var(--border);padding:6px 0;">🎬 <strong>"I asked 10 international students what their anchor in Germany is…"</strong> → community/social proof</div>
+          <div style="padding:6px 0;">🎬 <strong>"Germany made me a morning person (here's the proof)"</strong> → lifestyle / personality-led</div>
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "The DEGIS channel already did this organically with Gravity Tonya in their YouTube webinar — but it was a one-off. I'd systematize it. The model: 1 creator per city, rotating monthly. No budget needed because the exchange is exposure on a 41K account, which is genuinely valuable to a micro-creator. Each takeover gives us authentic, local content that the national team could never produce centrally."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: GERMAN -->
+<div class="modal-overlay" id="modal-german">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">08 · Content Series</div>
+      <button class="modal-close" onclick="closeModal('german')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">"Phrase of the Week" — TikTok Series</div>
+      <div class="modal-desc">A weekly 30-second TikTok + Reel. Each episode teaches one German phrase that international students actually need: bureaucracy, healthcare, university, social situations. Simple, funny, shareable. Extends the Sprachcafé concept to digital.</div>
+      <div class="reel-script" style="margin-bottom:14px;">
+<span class="reel-time">[EPISODE 12]</span> <span class="reel-note">— "How to reschedule a Bürgeramt appointment"</span>
+
+<span class="reel-time">[0:00–0:04]</span> <span class="reel-action">[Hook – relatable panic face]</span>
+<span class="reel-text">"You got a Bürgeramt appointment for 3 months from now... and you can't make it."</span>
+
+<span class="reel-time">[0:05–0:14]</span> <span class="reel-action">[Text + voiceover, calm energy]</span>
+<span class="reel-text">The phrase: "Ich würde gerne meinen Termin verschieben."</span>
+<span class="reel-note">"I would like to reschedule my appointment."</span>
+
+<span class="reel-time">[0:15–0:24]</span> <span class="reel-action">[Pronunciation breakdown on screen]</span>
+<span class="reel-text">"Ikh VURR-duh GAIR-nuh MY-nen TAIR-meen fair-SHE-ben."</span>
+<span class="reel-note">[Show it being typed into a booking system]</span>
+
+<span class="reel-time">[0:25–0:30]</span> <span class="reel-action">[Outro — light humour]</span>
+<span class="reel-text">"You're welcome. Follow for next week's phrase: how to tell your landlord the heating is broken." 🥶</span>
+
+<span class="reel-note"># Caption: German bureaucracy phrase #12 🇩🇪 | #LearnGerman #GermanLife #InternationalStudent #StudyInGermany #DegisNetwork</span>
+      </div>
+      <div style="background:var(--card);border-radius:12px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Series Map — First 8 Episodes</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;">
+          <div style="border:1px solid var(--border);border-radius:6px;padding:8px;">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:2px;">Ep 01</div>
+            <div style="color:var(--muted);">Ich möchte Anmeldung machen<br><span style="font-size:10px;">→ City registration</span></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:6px;padding:8px;">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:2px;">Ep 02</div>
+            <div style="color:var(--muted);">Haben Sie einen Termin frei?<br><span style="font-size:10px;">→ Doctor booking</span></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:6px;padding:8px;">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:2px;">Ep 03</div>
+            <div style="color:var(--muted);">Können Sie das bitte wiederholen?<br><span style="font-size:10px;">→ In class</span></div>
+          </div>
+          <div style="border:1px solid var(--border);border-radius:6px;padding:8px;">
+            <div style="color:var(--accent);font-weight:700;margin-bottom:2px;">Ep 12</div>
+            <div style="color:var(--muted);">Termin verschieben<br><span style="font-size:10px;">→ Reschedule</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "The Sprachcafé is a great in-person product, but it only reaches students in that city. I'd take the same energy and put it on TikTok as a 52-episode weekly series — one phrase per week that solves a real student problem. The format is highly repeatable, low production cost, builds consistent weekly engagement, and is a natural SEO play on TikTok search."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PIE DATA -->
+<div class="modal-overlay" id="modal-pie">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">09 · Policy → Content</div>
+      <button class="modal-close" onclick="closeModal('pie')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">PIE News Data → 8-Slide LinkedIn Carousel</div>
+      <div class="modal-desc">Turn the Stifterverband × DEGIS research paper into a scroll-stopping LinkedIn carousel targeting university International Offices (B2B) and anxious incoming students (B2C). Two versions of the same data, two different audiences.</div>
+      <div class="carousel" id="carousel-pie">
+        <div class="slides-track" id="track-pie">
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#0f0c29,#24243e);">
+              <div class="slide-num">1</div>
+              <div class="slide-tag">DEGIS × Stifterverband Research · 2025</div>
+              <div class="slide-stat">3<span>×</span></div>
+              <div class="slide-headline">More likely to get<br>hired in Germany.</div>
+              <div class="slide-body">International students who graduate from a German university are three times more likely to find employment than those who come directly to seek work.</div>
+              <span class="slide-cta">Swipe for the full picture →</span>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#1a0533,#2d1b69);">
+              <div class="slide-num">2</div>
+              <div class="slide-tag">The Scale of the Problem</div>
+              <div class="slide-stat">1.85<span>M</span></div>
+              <div class="slide-headline">STEM workers leaving<br>Germany in 10 years.</div>
+              <div class="slide-body">Germany's demographic crisis is not coming. It's here. International students are one of the fastest and most effective ways to close this gap — and universities are the gateway.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#0f2027,#203a43);">
+              <div class="slide-num">3</div>
+              <div class="slide-tag">The University Gateway</div>
+              <div class="slide-stat">3.2<span>×</span></div>
+              <div class="slide-headline">Larger STEM gap<br>without them.</div>
+              <div class="slide-body">Without international talent coming through German universities, the STEM skills gap would be 3.2 times larger today. Universities are not just education providers. They are immigration infrastructure.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#134e5e,#1e6b7a);">
+              <div class="slide-num">4</div>
+              <div class="slide-tag">The #1 Success Factor</div>
+              <div class="slide-stat">84<span>%</span></div>
+              <div class="slide-headline">Higher employment<br>with field-related work.</div>
+              <div class="slide-body">Students who work in a field-related student job increase their employment chances by 84%. Practical experience — not just grades — is what German employers are looking for.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#1a1a1a,#2d2d2d);">
+              <div class="slide-num">5</div>
+              <div class="slide-tag">What Holds Students Back</div>
+              <div class="slide-headline">Language. Network.<br>Self-belief.</div>
+              <div class="slide-body">The research identifies three barriers to successful integration: German-language skills, professional networking access, and self-efficacy. These are not academic problems. They are community problems — and they are exactly what DEGIS solves.</div>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#FF5C35,#c94b4b);">
+              <div class="slide-num">6</div>
+              <div class="slide-tag">The DEGIS Solution</div>
+              <div class="slide-headline">Community is the<br>missing infrastructure.</div>
+              <div class="slide-body">DEGIS connects 41,000+ international students with Veterans, events, webinars, and language practice across 51 German cities. We fill the gap that universities can't — peer-to-peer support at scale.</div>
+              <span class="slide-cta">Partner with DEGIS →</span>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#0d0d0d,#1e1e1e);">
+              <div class="slide-num">7</div>
+              <div class="slide-tag">For University International Offices</div>
+              <div class="slide-headline">Your students don't<br>leave. They thrive.</div>
+              <div class="slide-body">Universities that partner with DEGIS see improved international student retention, integration, and post-graduation employment — outcomes that directly affect your institution's ranking and reputation.</div>
+              <span class="slide-cta">Let's talk partnership →</span>
+            </div>
+          </div>
+          <div class="slide">
+            <div class="slide-inner" style="background:linear-gradient(135deg,#1a0533,#0f0c29);">
+              <div class="slide-num">8</div>
+              <div class="slide-tag">Read the full research</div>
+              <div class="slide-headline">Between Graduation<br>and Career Entry.</div>
+              <div class="slide-body">Published by Stifterverband and DEGIS. Download the full paper at degis.info/policy-lab. Share this carousel with your International Office, university advisor, or any student who needs to hear it.</div>
+              <span class="slide-cta">@degisnetwork</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" onclick="moveCarousel('pie', -1)">←</button>
+        <div class="carousel-dots" id="dots-pie">
+          <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <button class="carousel-btn" onclick="moveCarousel('pie', 1)">→</button>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "Stephie's JD explicitly says 'translate policy papers into formats that reach universities and career media.' This is my direct answer to that. I took the actual Stifterverband × DEGIS paper, extracted the 5 most impactful stats, and built a carousel that works on two levels: B2C — it's motivating content for anxious students considering whether to stay in Germany. B2B — it's a business case for university International Offices to partner with DEGIS. Same data, two audiences, two different slide sets."
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: COMMUNITY -->
+<div class="modal-overlay" id="modal-community">
+  <div class="modal">
+    <div class="modal-top">
+      <div class="modal-section-label">Bonus · Community Marketing</div>
+      <button class="modal-close" onclick="closeModal('community')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-title">DEGIS Runs Berlin — UGC-First Campaign</div>
+      <div class="modal-desc">A monthly 5km casual run for international students in Berlin. No competition, no timing, no pressure. The marketing strategy: the community does the marketing. UGC from participants becomes the content.</div>
+      <div style="background:var(--card);border-radius:12px;padding:16px;margin-bottom:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">Instagram Announcement Post</div>
+        <div style="background:linear-gradient(135deg,#134e5e,#71b280);border-radius:10px;padding:20px;text-align:center;">
+          <div style="font-size:36px;margin-bottom:8px;">🏃‍♀️🏃‍♂️</div>
+          <div style="font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:6px;">DEGIS Runs Berlin</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.8);margin-bottom:12px;">No competition. No timing. No pressure.<br>Just 30 nationalities and 5km of community.</div>
+          <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:8px;display:inline-block;">
+            <div style="font-size:11px;font-weight:700;color:#fff;">📅 Every last Sunday · Gather 9AM · Tiergarten</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7;">
+          <strong style="color:var(--text);">Caption:</strong> International student life in Germany doesn't have to be lonely. This Sunday, lace up and join DEGIS Runs Berlin — a free, no-pressure 5km through Tiergarten with people from 30+ countries. No PB chasing. Just good company and a free coffee after 🙌 Sign up in bio. #DEGISRunsBerlin #InternationalStudents #BerlinRunning #StudyInGermany
+        </div>
+      </div>
+      <div style="background:var(--card);border-radius:12px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">The UGC Loop — Why This Markets Itself</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.9;">
+          Step 1: Post announcement with simple sign-up form<br>
+          Step 2: Participants share their run on Stories, tagging @degisnetwork<br>
+          Step 3: DEGIS reposts the best UGC → zero production cost<br>
+          Step 4: Post-event Reel — "30 nationalities, one finish line" → viral potential<br>
+          Step 5: Month 2 has twice the reach because Month 1 participants share it
+        </div>
+      </div>
+      <div class="modal-pitch">
+        <strong>Interview pitch:</strong> "This is my take on the DEGIS Communities idea — but I'm framing it as a marketing strategy, not a programming idea. The insight is that physical community events generate the most authentic UGC, which in turn becomes our best social content. One free 5km run costs nothing to organise and generates a week's worth of Instagram content. If it works in Berlin, we pilot it in Munich and Hamburg. The playbook scales because we're not creating content — participants create it for us."
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Built for the DEGIS Marketing Coordinator interview · Tap any card to see the full execution</div>
+
+<script>
+  // CAROUSEL STATE
+  const carouselState = {};
+
+  function initCarousel(id) {
+    if (!carouselState[id]) carouselState[id] = { index: 0 };
+  }
+
+  function moveCarousel(id, dir) {
+    initCarousel(id);
+    const track = document.getElementById('track-' + id);
+    const dots = document.getElementById('dots-' + id);
+    const slides = track.children;
+    const total = slides.length;
+    let idx = carouselState[id].index + dir;
+    if (idx < 0) idx = total - 1;
+    if (idx >= total) idx = 0;
+    carouselState[id].index = idx;
+    track.style.transform = `translateX(-${idx * 100}%)`;
+    Array.from(dots.children).forEach((d, i) => d.classList.toggle('active', i === idx));
+  }
+
+  // MODAL
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Close on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // FILTER
+  function filterCards(tag, btn) {
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.card').forEach(card => {
+      if (tag === 'all') {
+        card.style.display = '';
+      } else {
+        const tags = card.getAttribute('data-tags') || '';
+        card.style.display = tags.includes(tag) ? '' : 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
